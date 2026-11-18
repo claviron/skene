@@ -53,6 +53,18 @@ Claviron's normal graceful shutdown.
 The [Symfony example](examples/symfony) contains a minimal application and
 buffered GET/POST routes. The native executable is separate from Composer.
 
+## What a runner is
+
+Skene is a runner: it hosts one Symfony application from that application's
+own project. It is assembled from the same parts as every other Claviron
+composition, and what it declares means the same thing there as here.
+
+A runner is not the opposite of an edge. It serves a single host because one
+application needs no more; an application that needs virtual hosts or
+per-host policy is served through a Claviron edge, with Skene behind it over
+Orbit. `claviron-runner` describes the role in full:
+[What a runner is](https://crates.io/crates/claviron-runner).
+
 ## Configuration
 
 `skene.yaml` combines Claviron's shared runner options with its single-application
