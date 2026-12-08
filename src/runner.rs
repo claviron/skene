@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
-use claviron_runner::{Composition, Owner};
 use claviron::runtime::{AppState, Register, registry};
+use claviron_runner::{Composition, Owner};
 
 use crate::Options;
 use crate::application::{Application, Symfony};
@@ -22,6 +22,12 @@ impl Runner {
     /// Create a runner whose application name is supplied by its options.
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Define a runner from the launch selected on the command line.
+    #[cfg(feature = "cli")]
+    pub fn from_args() -> crate::Result<Self> {
+        Ok(Self::new().with_options(Options::from_args()?))
     }
 
     pub fn with_options(

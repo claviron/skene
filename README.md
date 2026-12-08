@@ -90,11 +90,11 @@ Applications can use the `Runner` library to register their own native services
 and Rust routes while retaining Symfony as the fallback.
 
 ```rust
-use skene::{Options, Runner};
+use skene::Runner;
 
 #[tokio::main]
 async fn main() -> skene::Result<()> {
-    Runner::new().with_options(Options::from_args()?).run().await
+    Runner::from_args()?.run().await
 }
 ```
 

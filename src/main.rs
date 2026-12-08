@@ -1,6 +1,6 @@
-use skene::{Options, Runner};
+use skene::Runner;
 
 #[tokio::main(flavor = "multi_thread")]
 async fn main() -> skene::Result<()> {
-    Runner::new().with_options(Options::from_args()?).run().await
+    Runner::from_args()?.run().await
 }
